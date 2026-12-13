@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Aptos", "Segoe UI", sans-serif;
+  --color-ink: #211a20;
+  --color-paper: #f9f6ef;
+  --color-plum: #2d192b;
+  --color-lime: #e1fc84;
+}
+
+:root { color-scheme: light; }
+body { @apply m-0 min-h-screen bg-paper font-sans text-ink antialiased; }
+button, summary { @apply cursor-pointer; }
+button:disabled { @apply cursor-not-allowed opacity-55; }
+a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-4 outline-fuchsia-700; }
+.container { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+.site-header { @apply border-b border-ink/10 bg-white/70; }
+.masthead { @apply flex min-h-20 flex-wrap items-center gap-x-5 gap-y-2 py-3 sm:gap-x-9; }
+.wordmark { @apply mr-auto inline-flex items-center gap-2.5 text-xl font-black tracking-tight; }
+.wordmark span { @apply inline-block h-6 w-8 rotate-[-10deg] rounded bg-plum; }
+.wordmark span::after { content: ''; @apply absolute inset-y-0 right-2 border-l border-dashed border-lime; }
+.masthead nav { @apply order-last flex w-full gap-5 text-sm font-semibold text-ink/70 sm:order-none sm:w-auto sm:gap-7; }
+.masthead nav a { @apply rounded-full px-2 py-1.5; }
+.masthead nav a[aria-current="page"] { @apply bg-lime px-3 text-ink; }
+.hero { @apply relative isolate my-8 grid overflow-hidden rounded-[2rem] bg-plum px-7 py-10 text-white sm:px-12 sm:py-14 lg:my-10 lg:grid-cols-[1.35fr_1fr] lg:px-16; }
+.hero h1, .auth-intro h1 { @apply relative z-10 my-3 text-5xl leading-[.95] font-black tracking-[-.06em] sm:text-7xl lg:text-[5.5rem]; }
+.hero p, .auth-intro p { @apply relative z-10 mt-5 max-w-sm text-base leading-relaxed text-white/80; }
+.hero-art { @apply pointer-events-none absolute -right-36 -bottom-18 flex aspect-square w-96 items-center justify-center rounded-full border border-lime/20 opacity-30 sm:-right-14 sm:opacity-55 lg:-right-4 lg:-bottom-30 lg:w-[34rem] lg:opacity-100; background: repeating-radial-gradient(circle, transparent 0 29px, #e1fc842b 30px 31px); }
+.ticket-art { @apply relative flex h-36 w-60 rotate-[-19deg] items-center gap-2 rounded-xl border-2 border-plum bg-lime px-6 text-plum shadow-[12px_12px_0_#927497] lg:h-44 lg:w-76; }
+.ticket-art::before { content: '✳'; @apply mr-1 text-6xl font-black lg:text-7xl; }
+.ticket-art::after { content: ''; @apply absolute inset-y-0 right-12 border-r-2 border-dashed border-plum/70; }
+.ticket-art i { @apply h-11 w-1 bg-plum; }
+.ticket-art i:nth-child(2) { @apply w-2; }
+.section-heading { @apply mb-4 flex flex-wrap items-center justify-between gap-4; }
+.section-heading h2 { @apply text-3xl font-black tracking-tight; }
+.inner-page { @apply py-9 sm:py-12; }
+.inner-page h1 { @apply mb-4 text-4xl font-black tracking-tight sm:text-5xl; }
+.inner-page .section-heading h1 { @apply mb-0; }
+.filters, .panel { @apply mb-6 rounded-2xl border border-ink/10 bg-white p-4 sm:p-6; }
+.filter-grid { @apply grid items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto]; }
+.range-grid { @apply grid gap-3 sm:grid-cols-2 lg:grid-cols-4; }
+.filters details { @apply mt-4; }
+.filters summary { @apply mb-3 w-fit text-sm font-bold; }
+.reset { @apply mt-2; }
+label { @apply grid gap-1.5 text-sm font-semibold; }
+input { @apply w-full min-w-0 rounded-lg border border-ink/20 bg-white px-3 py-2.5 text-base font-normal text-ink outline-none focus:border-fuchsia-700 focus:ring-2 focus:ring-fuchsia-700/20; }
+.button { @apply inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-bold transition-colors; }
+.primary { @apply bg-plum text-white enabled:hover:bg-[#513248]; }
+.secondary { @apply border border-ink/20 bg-white text-ink enabled:hover:bg-paper; }
+.danger { @apply border border-red-200 bg-red-50 text-red-900 enabled:hover:bg-red-100; }
+.text-button { @apply w-fit rounded text-sm font-semibold underline decoration-ink/35 underline-offset-4 enabled:hover:decoration-ink; }
+.sign-out { @apply ml-0 whitespace-nowrap sm:ml-2; }
+.event-grid { @apply grid gap-4 pb-14 md:grid-cols-2 xl:grid-cols-3; }
+.event-card { @apply flex flex-col gap-3 rounded-2xl border border-ink/10 border-t-4 border-t-plum/85 bg-white p-5 sm:p-6; }
+.event-card h3, .booking-card h2, .panel h2 { @apply text-2xl leading-tight font-black tracking-tight; }
+.category, .status { @apply w-fit rounded-full bg-[#f0e8f0] px-3 py-1 text-xs leading-5 font-bold tracking-wide capitalize; }
+.event-details, .booking-summary p { @apply text-sm leading-relaxed text-ink/70; }
+.event-meta { @apply mt-auto flex items-center justify-between gap-2 border-t border-ink/10 pt-3 text-sm; }
+.event-meta strong { @apply text-xl; }
+.event-meta span { @apply text-ink/70; }
+.quantity { @apply flex flex-wrap items-end gap-2; }
+.quantity label { @apply w-24; }
+.quantity .text-button { @apply self-center; }
+.booking-list { @apply grid gap-4; }
+.booking-card { @apply flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/10 bg-white p-5 sm:p-6; }
+.booking-card h2 { @apply my-2; }
+.booking-summary, .admin-actions { @apply grid gap-2; }
+.booking-summary .button { @apply w-fit; }
+.status.confirmed { @apply bg-lime; }
+.status.cancelled { @apply bg-stone-200; }
+.panel h2 { @apply mb-4; }
+.actions { @apply mt-4 flex flex-wrap items-center gap-2; }
+.admin-actions .actions { @apply mt-0; }
+.feedback { @apply my-3 rounded-xl border px-4 py-3 text-sm; }
+.error { @apply border-red-200 bg-red-50 text-red-900; }
+.success { @apply border-lime-300 bg-lime-100 text-lime-950; }
+.empty { @apply my-4 rounded-2xl border border-dashed border-ink/25 p-6 text-sm text-ink/70; }
+.empty a { @apply font-semibold underline; }
+.auth-layout { @apply mx-auto my-8 grid w-[calc(100%-2.5rem)] max-w-6xl overflow-hidden rounded-[2rem] border border-ink/10 bg-white lg:my-16 lg:grid-cols-[1.2fr_1fr]; }
+.auth-intro { @apply bg-plum px-7 py-10 text-white sm:px-12 lg:px-14 lg:py-20; }
+.auth-intro h1 { @apply lg:text-[5rem]; }
+.auth-panel { @apply self-center px-7 py-9 sm:px-12 lg:px-14; }
+.auth-panel h2 { @apply mb-5 text-3xl font-black tracking-tight; }
+.form-stack { @apply mb-5 grid gap-4; }
