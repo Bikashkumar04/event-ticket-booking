@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -25,8 +26,17 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(events_router)
     app.include_router(bookings_router)
     app.add_exception_handler(DomainError, domain_error_response)
+    app.add_exception_handler(RequestValidationError, validation_error_response)
     return app
 
 
 async def domain_error_response(_request: Request, error: DomainError) -> JSONResponse:
     return JSONResponse(status_code=error.status_code, content={"detail": error.message})
+
+
+async def validation_error_response(_request: Request, error: RequestValidationError) -> JSONResponse:
+    details = [
+        {key: item[key] for key in ("loc", "msg", "type")}
+        for item in error.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": details})

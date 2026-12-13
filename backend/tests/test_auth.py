@@ -15,3 +15,12 @@ def test_registration_login_and_identity(client):
     identity = client.get("/api/auth/me", headers={"Authorization": f"Bearer {login.json()['access_token']}"})
     assert identity.json() == registration.json()
 
+
+def test_registration_validation_does_not_echo_password(client):
+    password = "shortpw"
+    response = client.post("/api/auth/register", json={
+        "name": "Asha", "email": "asha@example.com", "password": password,
+    })
+    assert response.status_code == 422
+    assert password not in response.text
+

@@ -2,7 +2,7 @@ from typing import Annotated
 
 import jwt
 from fastapi import Depends, HTTPException, Request
-from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
 from app.core.security import token_subject
@@ -15,18 +15,22 @@ def get_db(request: Request):
 
 
 Database = Annotated[Session, Depends(get_db)]
-bearer = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
+bearer = HTTPBearer(bearerFormat="JWT", auto_error=False)
 
 
 def unauthorized(message: str) -> HTTPException:
     return HTTPException(401, message, headers={"WWW-Authenticate": "Bearer"})
 
 
-def current_user(request: Request, db: Database, token: Annotated[str | None, Depends(bearer)]) -> User:
-    if not token:
+def current_user(
+    request: Request,
+    db: Database,
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
+) -> User:
+    if credentials is None:
         raise unauthorized("Please sign in")
     try:
-        user_id = token_subject(token, request.app.state.settings)
+        user_id = token_subject(credentials.credentials, request.app.state.settings)
     except (jwt.InvalidTokenError, ValueError):
         raise unauthorized("Invalid or expired token") from None
     user = db.get(User, user_id)
