@@ -21,7 +21,7 @@ async function signIn(page, email, secret) {
   await expect(page.getByRole('heading', { name: 'Find your next event.' })).toBeVisible()
 }
 
-test('administrator manages events and a buyer books and cancels tickets', async ({ browser, page, request }) => {
+test('administrator manages events and a buyer books and cancels tickets', async ({ baseURL, browser, page, request }) => {
   const email = process.env.E2E_ADMIN_EMAIL
   const secret = process.env.E2E_ADMIN_PASSWORD
   expect(email, 'Set E2E_ADMIN_EMAIL to a test administrator on the local API').toBeTruthy()
@@ -41,13 +41,13 @@ test('administrator manages events and a buyer books and cancels tickets', async
   await form.getByLabel('Venue').fill('Blue Note Hall')
   await form.getByLabel('Category').fill('concert')
   await form.getByLabel('Start time').fill(localStart)
-  await form.getByLabel('Ticket price (USD)').fill('35')
+  await form.getByLabel('Ticket price (₹)').fill('35')
   await form.getByLabel('Initial seats').fill('12')
   await form.getByRole('button', { name: 'Create event' }).click()
   await expect(page.getByText('Event created.')).toBeVisible()
   const eventRow = page.getByRole('article').filter({ hasText: eventName }).last()
   await eventRow.getByRole('button', { name: 'Edit' }).click()
-  await form.getByLabel('Ticket price (USD)').fill('39')
+  await form.getByLabel('Ticket price (₹)').fill('39')
   await form.getByRole('button', { name: 'Save changes' }).click()
   await expect(page.getByText('Event updated.')).toBeVisible()
   await eventRow.getByRole('button', { name: 'Add seats' }).click()
@@ -88,8 +88,8 @@ test('administrator manages events and a buyer books and cancels tickets', async
     await capture(page, 'admin')
   }
 
-  const buyer = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
-  await buyer.goto('http://localhost:5173/')
+  const buyer = await browser.newPage({ baseURL, viewport: { width: 1440, height: 1000 } })
+  await buyer.goto('/')
   await buyer.getByRole('button', { name: 'New here? Create an account' }).click()
   await buyer.getByLabel('Name', { exact: true }).fill('Demo Buyer')
   await buyer.getByLabel('Email').fill(`buyer-${run}@example.com`)
@@ -105,12 +105,13 @@ test('administrator manages events and a buyer books and cancels tickets', async
   await buyer.getByRole('button', { name: 'Search' }).click()
   await expect(buyer.getByRole('heading', { name: 'Search results' })).toBeVisible()
   const card = buyer.getByRole('article').filter({ hasText: eventName }).last()
+  await expect(card.getByText('₹39.00')).toBeVisible()
   await card.getByRole('button', { name: 'Book', exact: true }).click()
   await card.getByLabel(`Tickets for ${eventName}`).fill('2')
   await card.getByRole('button', { name: 'Confirm booking' }).click()
   await expect(card.getByText('18 seats available')).toBeVisible()
   await buyer.getByRole('link', { name: 'My Bookings' }).click()
-  await expect(buyer.getByText('2 × tickets · $78.00')).toBeVisible()
+  await expect(buyer.getByText('2 × tickets · ₹78.00')).toBeVisible()
   await capture(buyer, 'bookings')
   buyer.once('dialog', (dialog) => dialog.accept())
   await buyer.getByRole('button', { name: 'Cancel booking' }).click()

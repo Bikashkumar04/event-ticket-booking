@@ -23,7 +23,7 @@ export function AdminEventForm({ event, busy, onSave, onClose }) {
           <label>Venue<input name="venue" required maxLength={160} defaultValue={event?.venue} /></label>
           <label>Category<input name="category" required maxLength={80} defaultValue={event?.category} /></label>
           <label>Start time<input name="starts_at" type="datetime-local" step="1" required defaultValue={localDateTime(event?.starts_at)} /></label>
-          <label>Ticket price (USD)<input name="ticket_price" type="number" min="0" step="0.01" required defaultValue={event?.ticket_price} /></label>
+          <label>Ticket price (₹)<input name="ticket_price" type="number" min="0" step="0.01" required defaultValue={event?.ticket_price} /></label>
           {!event && <label>Initial seats<input name="seats_available" type="number" min="0" max="2147483647" step="1" required /></label>}
         </div>
         <div className="actions">

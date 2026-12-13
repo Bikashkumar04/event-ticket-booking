@@ -75,7 +75,7 @@ Event writes use `code`, `name`, `venue`, `category`, `starts_at` and `ticket_pr
 
 Search accepts `name`, `venue`, `category`, `date_from`, `date_to`, `min_price` and `max_price`. Filters combine with AND. Name and venue use case-insensitive substring matching, category uses case-insensitive equality, and range bounds are inclusive.
 
-PostgreSQL enforces unique event codes. A booking and its seat deduction commit together, and the booking keeps the price paid even if the event price changes. PostgreSQL row locks serialize inventory changes and prevent double cancellation. The API returns timestamps in UTC and decimal prices as strings. The frontend displays prices in USD and dates in the browser's time zone. Events with confirmed or cancelled bookings cannot be deleted because the event is part of their booking history.
+PostgreSQL enforces unique event codes. A booking and its seat deduction commit together, and the booking keeps the price paid even if the event price changes. PostgreSQL row locks serialize inventory changes and prevent double cancellation. The API returns timestamps in UTC and decimal prices in Indian rupees as strings. The frontend displays prices with the ₹ symbol and dates in the browser's time zone. Events with confirmed or cancelled bookings cannot be deleted because the event is part of their booking history.
 
 ## Tests
 
@@ -91,7 +91,7 @@ npm run test:e2e
 npm run build
 ```
 
-Playwright starts Vite when necessary. Set `BROWSER_CHANNEL=chrome` to use an installed Chrome browser. Set `CAPTURE_SCREENSHOTS=1` with a fresh database to seed screenshot fixtures and save the screenshots. The browser test creates an event, edits it, adds seats, deletes a separate event, then registers a buyer and verifies search, booking, cancellation and mobile layout.
+Playwright starts Vite when necessary. Set `E2E_PORT` to use a different frontend port, or `BROWSER_CHANNEL=chrome` to use an installed Chrome browser. Set `CAPTURE_SCREENSHOTS=1` with a fresh database to seed screenshot fixtures and save the screenshots. The browser test creates an event, edits it, adds seats, deletes a separate event, then registers a buyer and verifies search, booking, cancellation and mobile layout.
 
 See the [test report](reports/test-report.md) for the recorded results and individual test cases. Git history shows the observed Red and Green checkpoints for authentication, events, and bookings.
 

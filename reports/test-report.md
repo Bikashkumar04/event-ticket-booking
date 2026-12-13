@@ -9,7 +9,7 @@ Recorded on 13 December 2026 from pytest and Playwright JUnit results.
 | Frontend production build | Passed |
 | Alembic migration and schema check | Passed |
 
-The backend suite ran against a dedicated PostgreSQL 18 test database. The browser suite used Chrome and a running FastAPI application on a separate PostgreSQL database. It also checked that the page fits a 390 px mobile viewport.
+The backend suite ran against a dedicated PostgreSQL 18 test database. The browser suite used Chrome and a running FastAPI application on a separate PostgreSQL database. It verified rupee prices on event cards and booking totals, and checked that the page fits a 390 px mobile viewport.
 
 Pytest reported a deprecation warning from Starlette's use of the legacy HTTPX test transport.
 

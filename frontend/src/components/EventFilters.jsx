@@ -21,8 +21,8 @@ export function EventFilters({ onSearch, disabled }) {
         <div className="range-grid">
           <label>From<input type="datetime-local" name="date_from" /></label>
           <label>To<input type="datetime-local" name="date_to" /></label>
-          <label>Min price<input type="number" min="0" step="0.01" name="min_price" /></label>
-          <label>Max price<input type="number" min="0" step="0.01" name="max_price" /></label>
+          <label>Min price (₹)<input type="number" min="0" step="0.01" name="min_price" /></label>
+          <label>Max price (₹)<input type="number" min="0" step="0.01" name="max_price" /></label>
         </div>
       </details>
       <button className="text-button reset" type="reset">Clear filters</button>
