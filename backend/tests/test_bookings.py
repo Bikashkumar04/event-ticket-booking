@@ -18,7 +18,10 @@ def test_booking_records_price_and_reduces_seats(client, buyer, admin, event, ev
     assert booking["status"] == "confirmed"
     assert datetime.fromisoformat(booking["booked_at"]).tzinfo is not None
     assert client.get("/api/events", headers=buyer).json()[0]["seats_available"] == 3
-    assert client.put(path, headers=admin, json={**event_payload, "ticket_price": "22.45"}).status_code == 200
+    details = {key: value for key, value in event_payload.items() if key != "seats_available"}
+    updated = client.put(path, headers=admin, json={**details, "ticket_price": "22.45"})
+    assert updated.status_code == 200
+    assert updated.json()["seats_available"] == 3
     assert client.get("/api/bookings/me", headers=buyer).json()[0]["total_price"] == "24.70"
     assert client.get("/api/bookings/me", headers=admin).json() == []
     assert client.delete(path, headers=admin).status_code == 409

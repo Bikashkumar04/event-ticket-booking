@@ -3,7 +3,7 @@ from sqlalchemy import create_engine, pool
 
 from app.core.config import Settings
 from app.db.session import Base
-from app.models import event, user  # Registers tables in Alembic metadata.
+from app.models import booking, event, user  # Registers tables in Alembic metadata.
 
 url = Settings().database_url
 if context.is_offline_mode():

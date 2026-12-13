@@ -66,3 +66,10 @@ def delete_event(db: Session, event_id: UUID) -> None:
         if error.orig.diag.constraint_name == "fk_bookings_event":
             raise DomainError(409, "Events with booking history cannot be deleted") from error
         raise
+
+
+def add_seats(db: Session, event_id: UUID, seats: int) -> Event:
+    event = lock_event(db, event_id)
+    event.seats_available += seats
+    db.commit()
+    return event

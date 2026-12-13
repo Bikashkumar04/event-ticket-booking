@@ -5,6 +5,7 @@ from fastapi.responses import JSONResponse
 from app.core.config import Settings
 from app.db.session import make_session_factory
 from app.routes.auth import router as auth_router
+from app.routes.bookings import router as bookings_router
 from app.routes.events import router as events_router
 from app.services.problems import DomainError
 
@@ -22,6 +23,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(auth_router)
     app.include_router(events_router)
+    app.include_router(bookings_router)
     app.add_exception_handler(DomainError, domain_error_response)
     return app
 
