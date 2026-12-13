@@ -1,0 +1,465 @@
+TDD Kata: Event Ticket Booking System
+
+Objective
+The goal of this kata is to design, build, and test a full-stack Event Ticket Booking System. This project
+will test your skills in API development, database management, frontend implementation, testing, and
+modern development workflows, including the use of AI tools.
+
+Core Requirements
+1. Backend API (RESTful)
+You are to build a robust backend API that will serve as the brain of the application.
+• Technology: Choose one of the following: Node.js/TypeScript (with Express/NestJS), Python (with
+Django/FastAPI), or Ruby (with Rails).
+
+• Database: The application must connect to a database (e.g., PostgreSQL, MongoDB, SQLite). An in-
+memory database is not sufficient.
+
+• User Authentication:
+• Users must be able to register and log in.
+• Implement token-based authentication (e.g., JWT) to secure certain API endpoints.
+• API Endpoints:
+• Auth: POST /api/auth/register, POST /api/auth/login
+• Events (Protected):
+• POST /api/events: Add a new event (Admin only).
+• GET /api/events: View a list of all upcoming events.
+• GET /api/events/search: Search for events by name, venue, category, date range, or
+price range.
+• PUT /api/events/:id: Update an event's details (Admin only).
+• DELETE /api/events/:id: Delete an event (Admin only).
+• Bookings (Protected):
+• POST /api/events/:id/book: Book tickets for an event. The request body carries the
+number of tickets, e.g. { "tickets": 2 }, and seats available decrease by that amount.
+• POST /api/events/:id/add-seats: Add seats to an event, e.g. { "seats": 50 } (Admin
+only).
+• GET /api/bookings/me: View the logged-in user's bookings.
+• POST /api/bookings/:id/cancel: Cancel a booking (only the user who made it).
+Each event must have a unique ID, event code, name, venue, category (e.g., concert, conference, sports,
+theatre), date and time, ticket price, and number of seats available.
+
+Business rules:
+• Unique event code: No two events may share an event code. Adding or updating an event with a
+code that already exists must be rejected with a clear error.
+• Ticket count: The number of tickets must be a whole number of at least 1 and must not exceed the
+seats available. Invalid requests must be rejected with a clear error, and seats available must not
+change.
+• No past events: An event whose date and time have already passed cannot be booked.
+• Booking record: Every successful booking must be stored with the user, the event, the number of
+tickets, the total price (ticket price at the time of booking multiplied by the number of tickets), the
+date and time of booking, and a status (confirmed or cancelled).
+• Cancellation: Only the user who made a booking can cancel it, and only before the event starts.
+Cancelling marks the booking as cancelled and returns its tickets to the seats available. A booking
+cannot be cancelled twice.
+2. Frontend Application
+You must build a modern, single-page application (SPA) to interact with your backend API.
+• Technology: You must use HTML5, CSS3, Tailwind, and React.
+• Functionality:
+• User registration and login forms.
+• A dashboard or homepage to display all upcoming events.
+• Functionality to search and filter events.
+• A "Book" button on each event that lets the user choose how many tickets to book. The button
+should be disabled if the event is sold out or has already started.
+• A "My Bookings" page listing the logged-in user's bookings, with a "Cancel" button on bookings
+that can still be cancelled.
+• (For Admin Users) Forms/UI to add, update, and delete events, and to add seats.
+• Design: This is a chance to show your creativity. The application should be visually appealing,
+responsive, and provide a great user experience.
+
+Process & Technical Guidelines
+1. Test-Driven Development (TDD)
+Write tests before implementing functionality. We expect to see a clear "Red-Green-Refactor" pattern in
+your commit history, especially for the backend logic. Aim for high test coverage with meaningful test
+cases.
+2. Clean Coding Practices
+Write clean, readable, and maintainable code. Follow SOLID principles and other best practices in
+software design. Your code should be well-documented with meaningful comments and clear naming
+conventions.
+
+3. Git & Version Control
+Use Git for version control. Commit your changes frequently with clear, descriptive messages that
+narrate your development journey.
+4. AI Usage Policy (Important)
+We believe AI is a critical tool in the modern software development lifecycle. You are encouraged and
+expected to use AI tools. However, you must be transparent about it.
+• AI Co-authorship: For every commit where you used an AI tool (for generating boilerplate, writing
+tests, debugging, etc.), you must add the AI as a co-author.
+
+How to add a co-author: At the end of your commit message, add two empty lines, followed by the co-
+author trailer.
+
+git commit -m "feat: Implement user registration endpoint
+Used an AI assistant to generate the initial boilerplate for the
+controller and service, then manually added validation logic.
+
+Co-authored-by: AI Tool Name <AI@users.noreply.github.com>"
+• README Documentation: Your README.md file must include a detailed section titled "My AI
+Usage". In this section, you must describe:
+• Which AI tools you used (e.g., GitHub Copilot, ChatGPT, Gemini, etc.).
+• How you used them (e.g., "I used Gemini to brainstorm API endpoint structures," or "I asked
+Copilot to generate unit tests for my service layer").
+• Your reflection on how AI impacted your workflow.
+• Interview Discussion: Be prepared to discuss your AI usage in detail during the interview. We are
+interested in how you leverage these tools effectively and responsibly.
+
+Deliverables
+• A public Git repository link or Git bundle link (refer to "How to submit your assessment")
+• A comprehensive README.md file that includes:
+• A clear explanation of the project.
+• Detailed instructions on how to set up and run the project locally (both backend and frontend).
+• Screenshots of your final application in action.
+• The mandatory "My AI Usage" section.
+• A test report showing the results of your test suite.
+• Put your AI chat history in a prompts/ folder at the root of your repository, exactly as your tool
+exports or saves it (for example .md, .json, .jsonl or .txt files), or as public share links. Include every
+session you used on this assessment. Do not summarise, edit or convert it; summarised or edited
+history may lead to immediate rejection. You may redact credentials, personal information and local
+
+file paths. If a tool cannot export or store its history, paste a complete copy of each conversation
+into a file in prompts/ and name the tool.
+• (Optional, Brownie Points) A link to the deployed, live application on a platform like Vercel, Netlify,
+Heroku, or AWS.
+Fresh submission: Start a new repository for this kata. Its first commit must be dated after you received
+this assessment. Repositories reused or adapted from an earlier Incubyte assessment, for example the
+Sweet Shop or Car Dealership katas, will be rejected.
+Note: Plagiarism is strictly forbidden. While we encourage AI assistance, submitting code copied from
+other repositories or developers will result in immediate rejection. We want to see your work,
+augmented by modern tools.
+
+How to submit your assessment
+You can submit your work in one of two ways.
+Option 1: GitHub link
+Share the link to your public GitHub repository.
+Option 2: Git bundle (if you'd rather not make your repository public)
+A bundle is a single file containing your whole repository, so nobody else can see or copy your code.
+1. Commit all your work. Anything not committed will not be included.
+2. From the root of your project, run:
+git bundle create <your-full-name>.bundle --all
+3. Check the file before uploading:
+git bundle verify <your-full-name>.bundle
+It should say the bundle is okay.
+4. Upload the .bundle file at: [upload link]
+
+
+what i have to and how
+You need to build a complete event booking website, with a real database, automated tests, and Git history showing how you developed it. They will assess your process and understanding as well as the finished application.
+
+For you, FastAPI + PostgreSQL + React + Tailwind is a sensible choice because you already worked with FastAPI and React in bidReverse. Create a fresh project for this assessment.
+
+1. What you must build
+Part	Required functionality
+Authentication	Register, log in, JWT authentication
+Event browsing	Show upcoming events; search by name, venue, category, dates, and prices
+Ticket booking	Choose ticket quantity, book tickets, decrease available seats
+My Bookings	Show booking details and confirmed/cancelled status
+Cancellation	Booking owner can cancel before the event starts; tickets return to availability
+Admin dashboard	Create, update, delete events, and add seats
+Tests	Verify permissions, validation, booking, cancellation, and search
+Documentation	Setup instructions, screenshots, test results, AI disclosure, and complete AI conversations
+All event and booking endpoints require login. Admin actions additionally require an admin role.
+
+2. Use this project structure
+event-ticket-booking/
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── core/          # Configuration, JWT, password hashing
+│   │   ├── db/            # Database connection
+│   │   ├── models/        # Database tables
+│   │   ├── schemas/       # Request and response validation
+│   │   ├── routes/        # HTTP endpoints
+│   │   └── services/      # Booking and event business rules
+│   ├── tests/
+│   ├── alembic/           # Database migrations
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── api/
+│   │   └── context/
+│   └── package.json
+├── prompts/               # Complete, unedited AI conversations
+├── screenshots/
+├── reports/
+├── .gitignore
+└── README.md
+Use SQLAlchemy for database access, Alembic for migrations, and pytest for backend testing.
+
+3. Plan three database tables
+Table	Main fields
+users	id, name, unique email, password hash, role
+events	id, unique event code, name, venue, category, start time, ticket price, seats available
+bookings	id, user id, event id, tickets, total price, booking time, status
+Store money using a precise decimal type. Store timestamps consistently, preferably in UTC.
+
+The booking’s total_price must remain unchanged if the admin later updates the event’s ticket price.
+
+Never allow public registration to assign an admin role. Provide a documented command to create an admin.
+
+4. Follow TDD from the beginning
+TDD means:
+
+Red: Write a test for behavior you have not implemented. Run it and confirm it fails for the expected reason.
+Green: Implement enough code to make the test pass.
+Refactor: Improve the code while keeping tests passing.
+For example:
+
+Write test: booking 2 tickets reduces 10 seats to 8
+Run test: fails because booking functionality is missing
+Commit the failing test
+
+Implement booking functionality
+Run test: passes
+Commit the implementation
+
+Improve the implementation if needed
+Run tests again
+Commit any meaningful refactoring
+Example commit messages:
+
+test: specify seat reduction for successful bookings
+feat: implement ticket booking with seat updates
+refactor: extract booking validation into service
+Add the required AI co-author trailer to every commit AI helped with, including tests, documentation, and debugging:
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>
+Do not build everything first and add tests later. Do not fabricate earlier commits or change commit dates.
+
+5. Build in this order
+Phase	Work	Completion check
+1	Fresh repository, configuration, database connection, migrations	App starts and connects to PostgreSQL
+2	Registration, login, JWT, admin authorization	Authentication and permission tests pass
+3	Create, list, search, update, delete events	Event rules and filters are tested
+4	Booking and My Bookings	Booking creates a record and updates seats correctly
+5	Cancellation and adding seats	Cancellation restores seats exactly once
+6	React pages and admin dashboard	Complete user and admin flows work
+7	Verification and submission documents	Tests, screenshots, README, and prompts are included
+For each phase, work on one behavior at a time using Red → Green → Refactor.
+
+6. These are the important tests
+Authentication and authorization
+
+Registration succeeds with valid details.
+Duplicate email is rejected.
+Incorrect login credentials are rejected.
+Missing or invalid JWT is rejected.
+Regular users cannot perform admin actions.
+Events
+
+Duplicate event code is rejected during creation and update.
+Updating an event while retaining its own code succeeds.
+Upcoming-event listing excludes events that have started.
+Every required search filter works.
+Invalid prices, seat counts, and date ranges are rejected.
+Bookings
+
+Successful booking stores the user, event, tickets, total price, time, and status.
+Seats decrease by the correct amount.
+Zero, negative, fractional, missing, and excessive ticket quantities are rejected.
+Failed bookings leave seats unchanged.
+Events that have started cannot be booked.
+Changing an event’s price does not change existing booking totals.
+Simultaneous requests cannot oversell an event.
+Cancellation
+
+Only the booking owner can cancel.
+Cancellation before the event starts succeeds.
+Tickets are returned to availability.
+A second cancellation is rejected without changing seats.
+Cancellation after the event starts is rejected.
+Use a separate test database. Because the assessment excludes an in-memory database, use PostgreSQL for your integration tests too.
+
+7. Handle two tricky situations carefully
+Concurrent booking: If only one seat remains and two users book simultaneously, only one request should succeed. Use a database transaction with row locking or a conditional update to prevent overselling.
+
+Deleting events with bookings: The assessment does not define this behavior. A straightforward policy is to reject deletion when bookings exist, with a clear error, preserving booking records. Document that decision.
+
+8. Build these frontend pages
+Login / Register
+Events — event cards, filters, quantity selection, booking confirmation
+My Bookings — ticket count, total price, event details, status, cancellation
+Admin Dashboard — event management and adding seats
+Include loading states, clear error messages, responsive layouts, and disabled booking buttons for sold-out or started events. The backend must enforce the same rules independently.
+
+9. Prepare the submission
+Before submitting, include:
+
+A comprehensive README.md with backend/frontend setup, database migration instructions, admin creation instructions, and test commands.
+Screenshots of the actual running application.
+A test report generated from a real test run.
+A detailed “My AI Usage” section explaining tools used, their contributions, and your own reflection.
+Complete, unedited AI conversations in prompts/, including this conversation if you use its guidance. Use an export, public share link, or complete copied conversation as permitted by the assessment. A summary is insufficient.
+All work committed, with AI co-author trailers where applicable.
+Then submit either your public GitHub repository or a verified Git bundle. Deployment is optional; complete and test the required features first.
+
+Your first step: create a fresh event-ticket-booking repository, add the initial folders and README, and make the first honest setup commit. Then start with a failing registration test.
+
+how to make step wise with each commit on github
+Build it one feature at a time: write a failing test → implement it → improve the code → push to GitHub. This gives you the TDD history they want.
+
+Use FastAPI + PostgreSQL + React + Tailwind.
+
+1. Create a fresh GitHub repository
+On GitHub:
+
+Click New repository.
+Name it event-ticket-booking.
+Choose Public if submitting a GitHub link.
+Leave README, .gitignore, and licence unchecked.
+Click Create repository.
+On your computer:
+
+mkdir event-ticket-booking
+cd event-ticket-booking
+git init
+git branch -M main
+
+Create these initial files:
+
+event-ticket-booking/
+├── README.md
+├── .gitignore
+└── prompts/
+In .gitignore, include:
+
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+dist/
+Keep .env.example committed with placeholder values.
+
+2. Make your first commit
+Write a short README describing the assessment and your chosen stack.
+
+git add .
+git commit -m "chore: initialize event booking kata" -m "Use ChatGPT assistance for project planning.
+
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+Connect your repository using the URL GitHub provides:
+
+git remote add origin https://github.com/YOUR_USERNAME/event-ticket-booking.git
+git push -u origin main
+
+Use your actual commit dates. The repository must be new and created after receiving the assessment.
+
+3. Use this cycle for each feature
+For example, registration:
+
+A. Write the test first
+
+Write a test expecting registration to create a user. Run it and confirm it fails because registration is not implemented.
+
+python -m pytest tests/test_auth.py -q
+
+Commit:
+
+git add .
+git commit -m "test: specify successful user registration" -m "Red: registration behavior is not implemented.
+
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+B. Implement the feature
+
+Add the registration endpoint, password hashing, validation, and database persistence needed for that test.
+
+Run the test again. Once it passes:
+
+git add .
+git commit -m "feat: implement user registration" -m "Green: registration test passes.
+
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+
+C. Refactor when useful
+
+Improve naming or remove duplication, then rerun tests.
+
+git add .
+git commit -m "refactor: extract password hashing helper" -m "Keep registration tests passing.
+
+
+Co-authored-by: ChatGPT <AI@users.noreply.github.com>"
+git push
+
+Only make a refactor commit when you actually changed something useful. Do not create empty commits to imitate TDD.
+
+4. Follow this commit roadmap
+Each numbered feature below should be small enough to understand and verify. For each test commit, run and observe the expected failure before implementing it.
+
+Step	Work	Suggested commits
+1	Project skeleton, dependencies, PostgreSQL configuration, migration setup, test database	chore: configure backend and database tooling
+2	Register users	test: specify user registration → feat: implement user registration
+3	Reject duplicate emails and invalid registration data	test: cover invalid registration requests → feat: validate registration requests
+4	Log in and issue JWTs	test: specify login and token issuance → feat: implement JWT login
+5	Protect endpoints and restrict admin actions	test: specify authentication and admin permissions → feat: enforce access permissions
+6	Create events	test: specify admin event creation → feat: implement event creation
+7	Enforce unique event codes and valid event fields	test: cover event validation and duplicate codes → feat: enforce event validation
+8	List upcoming events	test: specify upcoming event listing → feat: list upcoming events
+9	Search events	Add one test/implementation pair for name, venue, category, dates, and prices
+10	Update events, including duplicate-code rejection	test: specify event updates → feat: implement event updates
+11	Delete events using your documented booking-history policy	test: specify event deletion rules → feat: implement event deletion
+12	Book tickets and store booking details	test: specify successful ticket booking → feat: implement ticket booking
+13	Reject invalid quantities, insufficient seats, and started events	test: cover rejected booking requests → feat: enforce booking rules
+14	Prevent simultaneous bookings from overselling	test: verify concurrent bookings cannot oversell → fix: make seat allocation atomic
+15	List the current user’s bookings	test: specify personal booking history → feat: list current user bookings
+16	Cancel bookings and restore seats	test: specify booking cancellation → feat: implement booking cancellation
+17	Reject another user’s cancellation, repeated cancellation, and late cancellation	test: cover cancellation restrictions → feat: enforce cancellation restrictions
+18	Admin adds seats	test: specify admin seat additions → feat: implement seat additions
+19	React and Tailwind setup	chore: initialize React frontend with Tailwind
+20	Registration, login, and authenticated navigation	feat: add authentication pages
+21	Event listing, filters, and ticket booking	Separate commits for each working UI feature
+22	My Bookings and cancellation	feat: add booking history and cancellation UI
+23	Admin event management	Separate commits for create, edit, delete, and add-seats UI
+24	Frontend interaction tests and complete flow verification	test: cover critical frontend interactions
+25	Responsive layout, loading states, and error feedback	style: improve responsive layouts and feedback
+26	Screenshots, real test report, setup instructions, and AI records	docs: complete assessment submission documentation
+For frontend behavior, write interaction tests before implementing where practical. Keep layout and styling commits focused and reviewable.
+
+5. Check these details while building
+Public registration always creates a regular user. Create admins through a documented command.
+Use a separate PostgreSQL test database.
+Store booking totals using the event price at booking time.
+Booking failure must leave seats unchanged.
+Cancellation must restore tickets exactly once.
+Backend checks remain mandatory even when the frontend disables a button.
+Test that simultaneous bookings cannot oversell.
+Document how deletion behaves when an event already has bookings.
+6. Push after each completed feature
+Before committing:
+
+git status
+git diff
+
+Check that you are not committing passwords, .env, dependencies, or unrelated files.
+
+After the feature’s tests pass:
+
+git push
+
+It is acceptable for an intermediate Red commit to contain a failing test; the following Green commit should resolve it. Your final submitted branch must pass the full suite.
+
+7. Keep AI records throughout
+Your assessment explicitly requires complete AI conversations, including this session if you use it.
+
+Save the original export, a complete conversation copy, or a permitted public share link under prompts/.
+Do not replace conversations with summaries.
+Update the records as you work.
+Add the AI co-author trailer to every AI-assisted commit.
+Explain your actual usage and reflection in the README’s “My AI Usage” section.
+8. Final submission check
+From a fresh clone, verify that your README instructions successfully set up both applications and run the tests. Include screenshots and a report from the real test run.
+
+Submit your public GitHub URL. If choosing a bundle instead:
+
+git bundle create Bikash-Kumar.bundle --all
+git bundle verify Bikash-Kumar.bundle
+
+Start with steps 1–2, then configure the backend and write your first failing registration test.
+
