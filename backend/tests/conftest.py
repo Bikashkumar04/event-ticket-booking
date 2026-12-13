@@ -37,7 +37,7 @@ def monkeypatch_session():
 @pytest.fixture
 def client(app):
     with app.state.session_factory.begin() as session:
-        session.execute(text("TRUNCATE users CASCADE"))
+        session.execute(text("TRUNCATE users, events CASCADE"))
     with TestClient(app) as client:
         yield client
 
