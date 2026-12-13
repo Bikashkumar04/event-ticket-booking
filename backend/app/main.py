@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import Settings
 from app.db.session import make_session_factory
+from app.routes.auth import router as auth_router
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -16,4 +17,5 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Authorization", "Content-Type"],
     )
+    app.include_router(auth_router)
     return app
